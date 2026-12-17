@@ -299,6 +299,56 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .pshot{height:auto;aspect-ratio:16/10.5}
 }
 
+
+/* about v2 */
+.about2{overflow:hidden}
+.about2::before{content:"";position:absolute;width:620px;height:620px;left:-200px;top:120px;border-radius:50%;background:radial-gradient(circle,rgba(123,127,255,.18),transparent 65%);z-index:-1}
+.ab2{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;margin-top:20px}
+.ab2-left{position:relative;padding:20px}
+.ab2-frame{position:relative;border-radius:200px 200px 32px 32px;padding:4px;
+  background:conic-gradient(from var(--ang,0deg),var(--indigo),var(--coral),var(--amber),var(--indigo));animation:ang 6s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ang{to{--ang:360deg}}
+.ab2-frame img{border-radius:196px 196px 28px 28px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;display:block;background:#222}
+.ab2-frame::after{content:"";position:absolute;inset:-30px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(50px);opacity:.45}
+.ab2-badge{position:absolute;top:-6px;right:-14px;width:150px;height:150px;border-radius:50%;background:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.ab2-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin2 14s linear infinite}
+.ab2-badge text{font-family:var(--mono);font-size:15.5px;letter-spacing:3px;fill:var(--text)}
+.ab2-badge span{width:58px;height:58px;border-radius:50%;background:var(--amber);color:#16120a;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.ab2-tag{position:absolute;background:rgba(23,23,31,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 18px;font-size:14.5px;font-weight:500;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);animation:bob 5s ease-in-out infinite}
+.ab2-tag.t1{left:-10px;bottom:90px;display:flex;align-items:center;gap:10px;color:var(--green)}
+.ab2-tag.t1 i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:ping 1.8s infinite}
+.ab2-tag.t2{right:-20px;bottom:24px;animation-delay:-2.5s}
+.hello{font-family:var(--mono);font-size:15px;color:var(--amber);margin-bottom:18px}
+.ab2-title{font-size:clamp(34px,4.2vw,58px)!important;line-height:1.05!important;letter-spacing:-.03em}
+.hl-grad{background:linear-gradient(90deg,var(--indigo),var(--coral),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl-grad .w>span{background:linear-gradient(90deg,var(--indigo),var(--coral),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl-under{position:relative;white-space:nowrap}
+.hl-under::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;background:var(--amber);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .9s .8s cubic-bezier(.2,.8,.2,1)}
+.split.in .hl-under::after{transform:none}
+.ab2-right>p{color:#c9c6d2;font-size:18px;margin-top:24px;max-width:600px}
+.ab2-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ab2-stats div{padding:22px 0 22px 22px;border-left:1px solid var(--line)}
+.ab2-stats div:first-child{border-left:0;padding-left:0}
+.ab2-stats b{font-family:var(--display);font-size:52px;line-height:1;background:linear-gradient(180deg,var(--text),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab2-stats small{display:block;color:var(--muted);font-size:14px;margin-top:8px;line-height:1.35}
+.ab2-now{margin-top:26px;padding:20px 24px;border-radius:18px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,rgba(91,228,155,.6),rgba(123,127,255,.4),transparent) border-box;border:1px solid transparent}
+.ab2-now p{margin-top:8px;color:#c9c6d2}
+.ab2-now b{color:var(--text)}
+.ab2-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ab2-facts span{font-size:14px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.ab2-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+@media (max-width:900px){
+  .ab2{grid-template-columns:1fr;gap:50px}
+  .ab2-left{max-width:420px;margin:0 auto;width:100%}
+  .ab2-badge{width:110px;height:110px;right:0}
+  .ab2-badge span{width:44px;height:44px;font-size:16px}
+  .ab2-badge text{font-size:16px}
+  .ab2-stats b{font-size:40px}
+  .ab2-tag.t2{right:0}
+}
+
 /* responsive */
 @media (max-width:1050px){
   .hero-side{max-width:250px}
@@ -399,29 +449,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" class="about2">
   <div class="wrap">
     <div class="label">01 — about me</div>
-    <h2 class="split" style="margin-bottom:56px">Design-minded.<br><span class="o">Code-driven.</span></h2>
-    <div class="ab-grid">
-      <div class="ab-card ab-who reveal">
-        <h3>Who I am</h3>
-        <p>I'm a WordPress developer at <b>Opt Digital Solutions</b> in Trivandrum, with 2+ years of hands-on experience and <b>15+ client projects</b> delivered for businesses in Australia and Kerala. I hold a BCA from the University of Kerala.</p>
-        <p>I specialise in <b>custom WordPress themes and plugins</b>. I turn Figma designs into fast, responsive sites that clients can manage themselves, and I build in technical SEO, Core Web Vitals and clean, secure code from the start.</p>
+    <div class="ab2">
+      <div class="ab2-left reveal">
+        <div class="ab2-frame">
+          <img src="images/about-blazer.jpg" alt="Aswathy M in a black blazer" loading="lazy">
+        </div>
+        <div class="ab2-badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#circ">WORDPRESS DEVELOPER • THEMES • PLUGINS • </textPath></text></svg>
+          <span>WP</span>
+        </div>
+        <div class="ab2-tag t1"><i></i>Open to work</div>
+        <div class="ab2-tag t2">📍 Trivandrum, Kerala</div>
       </div>
-      <div class="ab-card ab-now reveal" style="--d:.1s">
-        <div class="now"><i></i>NOW</div>
-        <h3>Building custom themes & plugins at Opt Digital Solutions</h3>
-        <p>Figma-to-WordPress builds, Gutenberg blocks, WooCommerce and technical SEO for client websites.</p>
-      </div>
-      <div class="ab-photo reveal" style="--d:.15s"><img src="images/about-blazer.jpg" alt="Aswathy M in a black blazer" loading="lazy"></div>
-      <div class="ab-facts">
-        <div class="ab-card fact reveal" style="--d:.2s"><span class="fi">📍</span><h4>Trivandrum, Kerala</h4><p>Open to on-site, hybrid & remote</p></div>
-        <div class="ab-card fact reveal" style="--d:.25s"><span class="fi">🎓</span><h4>BCA, University of Kerala</h4><p>College of Applied Science, Adoor</p></div>
-        <div class="ab-card fact reveal" style="--d:.3s"><span class="fi">🧰</span><h4>Daily stack</h4><div class="mini"><span>WordPress</span><span>PHP</span><span>ACF</span><span>WooCommerce</span><span>Figma</span></div></div>
-        <div class="ab-card fact stat-row reveal" style="--d:.35s">
-          <div><b><span class="count" data-to="2">0</span>+</b><small>years experience</small></div>
-          <div><b><span class="count" data-to="15">0</span>+</b><small>projects delivered</small></div>
+
+      <div class="ab2-right">
+        <div class="hello reveal">Hello, I'm Aswathy 👋</div>
+        <h2 class="ab2-title split">I turn <span class="hl-grad">Figma designs</span> into fast, custom <span class="hl-under">WordPress</span> websites.</h2>
+        <p class="reveal">I'm a WordPress developer with 2+ years of experience and 15+ projects delivered for businesses in Australia and Kerala. I build custom themes, plugins and Gutenberg blocks, with clean code, technical SEO and Core Web Vitals built in from day one.</p>
+
+        <div class="ab2-stats reveal">
+          <div><b><span class="count" data-to="2">0</span>+</b><small>Years of<br>experience</small></div>
+          <div><b><span class="count" data-to="15">0</span>+</b><small>Projects<br>delivered</small></div>
+          <div><b><span class="count" data-to="3">0</span></b><small>Companies<br>worked with</small></div>
+        </div>
+
+        <div class="ab2-now reveal">
+          <div class="now"><i></i>CURRENTLY</div>
+          <p>Web Developer at <b>Opt Digital Solutions</b>, building custom themes, plugins and WooCommerce stores for client websites.</p>
+        </div>
+
+        <div class="ab2-facts reveal">
+          <span>🎓 BCA, University of Kerala</span>
+          <span>🌏 Clients in Australia & India</span>
+          <span>🤝 Open to full-time & freelance</span>
+        </div>
+
+        <div class="ab2-cta reveal">
+          <a href="#contact" class="btn solid" data-hover>Let's talk ↗</a>
+          <a href="https://wa.me/918590928131" target="_blank" rel="noopener" class="btn line" data-hover>WhatsApp me</a>
         </div>
       </div>
     </div>
