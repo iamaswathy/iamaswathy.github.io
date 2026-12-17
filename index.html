@@ -311,10 +311,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @keyframes ang{to{--ang:360deg}}
 .ab2-frame img{border-radius:196px 196px 28px 28px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;display:block;background:#222}
 .ab2-frame::after{content:"";position:absolute;inset:-30px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(50px);opacity:.45}
-.ab2-badge{position:absolute;top:-6px;right:-14px;width:150px;height:150px;border-radius:50%;background:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
-.ab2-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin2 14s linear infinite}
-.ab2-badge text{font-family:var(--mono);font-size:15.5px;letter-spacing:3px;fill:var(--text)}
-.ab2-badge span{width:58px;height:58px;border-radius:50%;background:var(--amber);color:#16120a;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px}
+.ab2-code{position:absolute;top:30px;right:-64px;width:270px;background:rgba(15,15,21,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.9);animation:bob 6s ease-in-out infinite;animation-delay:-1s}
+.cc-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#14141b}
+.cc-bar i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.cc-bar i:nth-child(2){background:#febc2e}.cc-bar i:nth-child(3){background:#28c840}
+.cc-bar span{margin-left:8px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ab2-code pre{margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--text);white-space:pre}
 @keyframes spin2{to{transform:rotate(360deg)}}
 .ab2-tag{position:absolute;background:rgba(23,23,31,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 18px;font-size:14.5px;font-weight:500;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);animation:bob 5s ease-in-out infinite}
 .ab2-tag.t1{left:-10px;bottom:90px;display:flex;align-items:center;gap:10px;color:var(--green)}
@@ -342,9 +343,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){
   .ab2{grid-template-columns:1fr;gap:50px}
   .ab2-left{max-width:420px;margin:0 auto;width:100%}
-  .ab2-badge{width:110px;height:110px;right:0}
-  .ab2-badge span{width:44px;height:44px;font-size:16px}
-  .ab2-badge text{font-size:16px}
+  .ab2-code{right:-6px;top:10px;width:230px}
+  .ab2-code pre{font-size:10px}
   .ab2-stats b{font-size:40px}
   .ab2-tag.t2{right:0}
 }
@@ -428,7 +428,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="hero-side left">
     <div class="status"><i></i>available for work</div>
     <h1>WordPress developer crafting <em>fast, beautiful</em> websites.</h1>
-    <p>Based in Trivandrum, Kerala · 2+ years · 15+ projects delivered</p>
+    <p>Based in Trivandrum, Kerala · 2.5+ years · 15+ projects delivered</p>
   </div>
   <div class="hero-side right">
     <div class="role">&gt; I build <span class="typed" id="typed"></span><span class="caret"></span></div>
@@ -457,10 +457,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="ab2-frame">
           <img src="images/about-blazer.jpg" alt="Aswathy M in a black blazer" loading="lazy">
         </div>
-        <div class="ab2-badge" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-            <text><textPath href="#circ">WORDPRESS DEVELOPER • THEMES • PLUGINS • </textPath></text></svg>
-          <span>WP</span>
+        <div class="ab2-code" aria-hidden="true">
+          <div class="cc-bar"><i></i><i></i><i></i><span>functions.php</span></div>
+<pre><span class="k">add_action</span>(<span class="s">'init'</span>, <span class="k">function</span>() {
+  <span class="v">register_post_type</span>(<span class="s">'project'</span>, [
+    <span class="s">'public'</span> =&gt; <span class="n">true</span>,
+    <span class="s">'show_in_rest'</span> =&gt; <span class="n">true</span>,
+  ]);
+});</pre>
         </div>
         <div class="ab2-tag t1"><i></i>Open to work</div>
         <div class="ab2-tag t2">📍 Trivandrum, Kerala</div>
@@ -469,10 +473,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="ab2-right">
         <div class="hello reveal">Hello, I'm Aswathy 👋</div>
         <h2 class="ab2-title split">I build <span class="hl-grad">fast, custom</span> <span class="hl-under">WordPress</span> websites.</h2>
-        <p class="reveal">I'm a WordPress developer with 2+ years of experience and 15+ projects delivered for businesses in Australia and Kerala. I build custom themes, plugins and Gutenberg blocks, with clean code, technical SEO and Core Web Vitals built in from day one.</p>
+        <p class="reveal">I'm a WordPress developer with 2.5+ years of experience and 15+ projects delivered for businesses in Australia and Kerala. I build custom themes, plugins and Gutenberg blocks, with clean code, technical SEO and Core Web Vitals built in from day one.</p>
 
         <div class="ab2-stats reveal">
-          <div><b><span class="count" data-to="2">0</span>+</b><small>Years of experience</small></div>
+          <div><b><span class="count" data-to="2.5">0</span>+</b><small>Years of experience</small></div>
           <div><b><span class="count" data-to="15">0</span>+</b><small>Projects delivered</small></div>
           <div><b><span class="count" data-to="3">0</span></b><small>Companies</small></div>
         </div>
@@ -771,15 +775,11 @@ function typeCode(){
 
 // counters
 function count(el){
-  const to = +el.dataset.to; if (reduce) { el.textContent = to; return; }
-  let n = 0; const t = setInterval(()=>{ el.textContent = ++n; if (n>=to) clearInterval(t); }, 900/to);
-}
-// lighthouse-style rings
-function rings(scope){
-  scope.querySelectorAll('.ring').forEach(r => {
-    const to = +r.dataset.v; let v = 0;
-    const t = setInterval(()=>{ v += 2; if (v>=to){v=to;clearInterval(t);} r.style.setProperty('--v', v); r.querySelector('b').textContent = v; }, 18);
-  });
+  const to = +el.dataset.to, dec = (el.dataset.to.split('.')[1]||'').length;
+  if (reduce) { el.textContent = to.toFixed(dec); return; }
+  const t0 = performance.now(), dur = 1100;
+  (function f(t){ const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = (to*e).toFixed(dec); if (p<1) requestAnimationFrame(f); })(t0);
 }
 
 // scroll effects: progress, hero parallax, card stacking
