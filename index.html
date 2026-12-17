@@ -141,13 +141,13 @@ h2 .o{-webkit-text-stroke:1.5px var(--text);color:transparent}
 
 /* PROJECTS — sticky stack */
 .stack{position:relative}
-.pcard{position:sticky;top:calc(100px + var(--i)*12px);margin-bottom:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:480px;box-shadow:0 -30px 60px -30px rgba(0,0,0,.7);transform-origin:50% 0;transition:transform .2s linear}
+.pcard{position:sticky;top:calc(100px + var(--i)*12px);margin-bottom:48px;display:grid;grid-template-columns:1.45fr 1fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:480px;box-shadow:0 -30px 60px -30px rgba(0,0,0,.7);transform-origin:50% 0;transition:transform .2s linear}
 .pshot{position:relative;overflow:hidden;background:var(--accent)}
-.pshot .frame{position:absolute;inset:34px 34px 0 34px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:#eee}
+.pshot .frame{position:absolute;inset:auto 30px auto 30px;top:50%;transform:translateY(-50%);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:#eee}
 .pshot .frame::before{content:"";display:block;height:26px;background:#f3f3f5;border-bottom:1px solid #e3e3e8;
   background-image:radial-gradient(circle,#ff5f57 4px,transparent 4.5px),radial-gradient(circle,#febc2e 4px,transparent 4.5px),radial-gradient(circle,#28c840 4px,transparent 4.5px);
   background-size:16px 26px;background-repeat:no-repeat;background-position:10px 0,26px 0,42px 0}
-.pshot img{width:100%;height:calc(100% - 26px);object-fit:cover;object-position:top;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pshot img{width:100%;height:auto;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .pcard:hover .pshot img{transform:scale(1.06)}
 .pinfo{padding:44px 44px 40px;display:flex;flex-direction:column}
 .pnum{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
@@ -240,6 +240,64 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-family:var(--mono);f
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);background:var(--text);color:#111;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .toast.show{transform:translate(-50%,0)}
+
+
+/* about bento */
+.ab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ab-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.ab-card h3{font-family:var(--display);font-size:24px;letter-spacing:-.02em;margin-bottom:14px}
+.ab-who{grid-column:span 2}
+.ab-who p{color:#c9c6d2;font-size:17.5px;margin-bottom:14px;max-width:900px}
+.ab-who b{color:var(--text)}
+.ab-now{grid-column:span 2;padding:24px 30px}
+.ab-now h3{font-size:21px;margin:10px 0 6px}
+.ab-now p{color:var(--muted)}
+.now{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--green);letter-spacing:.1em}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 1.8s infinite}
+.ab-photo{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:100%}
+.ab-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform 1s}
+.ab-photo:hover img{transform:scale(1.04)}
+.ab-facts{display:grid;gap:18px}
+.fact{padding:22px 26px}
+.fact .fi{font-size:22px}
+.fact h4{font-size:18px;margin-top:8px}
+.fact p{color:var(--muted);font-size:14.5px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-row b{font-family:var(--display);font-size:40px;line-height:1;color:var(--amber)}
+.stat-row small{display:block;color:var(--muted);font-size:13.5px;margin-top:6px}
+.mini{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.mini span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.25s}
+.mini span:hover{background:var(--amber);color:#111;border-color:var(--amber)}
+
+/* skills */
+.sk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;transition:border-color .3s,transform .3s}
+.sk:hover{border-color:rgba(255,181,71,.5);transform:translateY(-4px)}
+.sk-wide{grid-column:span 2}
+.sk-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,181,71,.1);font-size:22px;margin-bottom:18px}
+.sk h3{font-family:var(--display);font-size:24px;letter-spacing:-.02em}
+.sk p{color:var(--muted);margin-top:4px}
+.sk .mini{margin-top:18px}
+
+/* experience timeline */
+.timeline{display:grid;gap:22px}
+.job{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:start}
+.job-when{font-family:var(--mono);font-size:14px;color:var(--amber);padding-top:30px}
+.job-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px}
+.job-card h3{font-family:var(--display);font-size:25px;letter-spacing:-.02em}
+.cur{font-family:var(--mono);font-size:11px;color:#0b2;background:rgba(91,228,155,.15);color:var(--green);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:5px}
+.job-card .org{color:var(--muted);margin:4px 0 14px;font-size:15px}
+.job-card ul{padding-left:18px;color:#c9c6d2;font-size:15.5px}
+.job-card li{margin-bottom:6px}
+.job-card li::marker{color:var(--amber)}
+@media (max-width:820px){
+  .ab-grid,.sk-grid{grid-template-columns:1fr}
+  .ab-who,.ab-now,.sk-wide{grid-column:auto}
+  .ab-photo{aspect-ratio:4/5}
+  .job{grid-template-columns:1fr;gap:8px}
+  .job-when{padding-top:0}
+  .pshot{height:auto;aspect-ratio:16/10.5}
+}
 
 /* responsive */
 @media (max-width:1050px){
@@ -343,18 +401,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
-    <div class="label">01 — about</div>
-    <h2 class="split" style="margin-bottom:60px">Design-minded.<br><span class="o">Code-driven.</span></h2>
-    <div class="about">
-      <div class="editor reveal">
-        <div class="ed-bar"><i></i><i></i><i></i><span>aswathy.config.js</span></div>
-        <div class="code" id="code"></div>
+    <div class="label">01 — about me</div>
+    <h2 class="split" style="margin-bottom:56px">Design-minded.<br><span class="o">Code-driven.</span></h2>
+    <div class="ab-grid">
+      <div class="ab-card ab-who reveal">
+        <h3>Who I am</h3>
+        <p>I'm a WordPress developer at <b>Opt Digital Solutions</b> in Trivandrum, with 2+ years of hands-on experience and <b>15+ client projects</b> delivered for businesses in Australia and Kerala. I hold a BCA from the University of Kerala.</p>
+        <p>I specialise in <b>custom WordPress themes and plugins</b>. I turn Figma designs into fast, responsive sites that clients can manage themselves, and I build in technical SEO, Core Web Vitals and clean, secure code from the start.</p>
       </div>
-      <div class="photo-card reveal" style="--d:.15s">
-        <img src="images/about-blazer.jpg" alt="Aswathy M in a black blazer" loading="lazy">
-        <div class="stats">
-          <div class="stat"><b><span class="count" data-to="2">0</span>+</b><small>years of experience</small></div>
-          <div class="stat"><b><span class="count" data-to="15">0</span>+</b><small>projects delivered</small></div>
+      <div class="ab-card ab-now reveal" style="--d:.1s">
+        <div class="now"><i></i>NOW</div>
+        <h3>Building custom themes & plugins at Opt Digital Solutions</h3>
+        <p>Figma-to-WordPress builds, Gutenberg blocks, WooCommerce and technical SEO for client websites.</p>
+      </div>
+      <div class="ab-photo reveal" style="--d:.15s"><img src="images/about-blazer.jpg" alt="Aswathy M in a black blazer" loading="lazy"></div>
+      <div class="ab-facts">
+        <div class="ab-card fact reveal" style="--d:.2s"><span class="fi">📍</span><h4>Trivandrum, Kerala</h4><p>Open to on-site, hybrid & remote</p></div>
+        <div class="ab-card fact reveal" style="--d:.25s"><span class="fi">🎓</span><h4>BCA, University of Kerala</h4><p>College of Applied Science, Adoor</p></div>
+        <div class="ab-card fact reveal" style="--d:.3s"><span class="fi">🧰</span><h4>Daily stack</h4><div class="mini"><span>WordPress</span><span>PHP</span><span>ACF</span><span>WooCommerce</span><span>Figma</span></div></div>
+        <div class="ab-card fact stat-row reveal" style="--d:.35s">
+          <div><b><span class="count" data-to="2">0</span>+</b><small>years experience</small></div>
+          <div><b><span class="count" data-to="15">0</span>+</b><small>projects delivered</small></div>
         </div>
       </div>
     </div>
@@ -374,35 +441,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
     <div class="stack">
       <a class="pcard" style="--i:0;--accent:linear-gradient(135deg,#2a2112,#0f0f14)" href="https://poweroffinance.com.au/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/poweroffinance.jpg" alt="Power of Finance website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/poweroffinance-desktop.jpg" alt="Power of Finance website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>01 / 10</span><span>Adelaide, AU</span></div><h3>Power of Finance</h3><div class="pcat">// finance · mortgage broker</div>
           <p>A premium dark-and-gold website for an Adelaide mortgage brokerage. It covers home, investment, SMSF and business loans, and clients can book a strategy session.</p>
           <div class="tags"><span>WordPress</span><span>Custom design</span><span>SEO</span><span>WP Rocket</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:1;--accent:linear-gradient(135deg,#123332,#0f0f14)" href="https://mobileframing.com.au/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/mobileframing.jpg" alt="Mobile Framing website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/mobileframing-desktop.jpg" alt="Mobile Framing website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>02 / 10</span><span>Australia</span></div><h3>Mobile Framing</h3><div class="pcat">// services + eCommerce</div>
           <p>A website for a picture-framing service that comes to customers in Melbourne, Sydney and Brisbane. It includes service pages and an online canvas shop.</p>
           <div class="tags"><span>WordPress</span><span>WooCommerce</span><span>Local SEO</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:2;--accent:linear-gradient(135deg,#0b2f30,#0f0f14)" href="https://meninblackremovals.com.au/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/meninblack.jpg" alt="Men In Black Removals website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/meninblack-desktop.jpg" alt="Men In Black Removals website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>03 / 10</span><span>Sydney, AU</span></div><h3>Men In Black Removals</h3><div class="pcat">// logistics · removalists</div>
           <p>A conversion-focused site for a Sydney removalist, covering house, office and interstate moves, storage and packing. It has a multi-step online quote form, live Google reviews and a sticky call bar.</p>
           <div class="tags"><span>WordPress</span><span>Multi-step forms</span><span>WP Rocket</span><span>GTM</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:3;--accent:linear-gradient(135deg,#13301a,#0f0f14)" href="https://keralasandal.com/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/keralasandal.jpg" alt="Kerala Sandal Soaps website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/keralasandal-desktop.jpg" alt="Kerala Sandal Soaps website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>04 / 10</span><span>Kerala, IN</span></div><h3>Kerala Sandal Soaps</h3><div class="pcat">// eCommerce · KSIE Ltd</div>
           <p>An online store for Kerala Soaps, a unit of Kerala State Industrial Enterprises. It sells the company's sandalwood soap and full household product range.</p>
           <div class="tags"><span>WordPress</span><span>Elementor</span><span>WooCommerce</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:4;--accent:linear-gradient(135deg,#33280a,#0f0f14)" href="https://keralawings.in/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/keralawings.jpg" alt="Kerala Wings website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/keralawings-desktop.jpg" alt="Kerala Wings website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>05 / 10</span><span>Trivandrum, IN</span></div><h3>Kerala Wings</h3><div class="pcat">// travel · taxi service</div>
           <p>A bold website for a 24/7 taxi and cab company, covering airport, outstation and wedding cars. Customers can book with one tap by phone or WhatsApp.</p>
           <div class="tags"><span>WordPress</span><span>Elementor</span><span>SEO</span></div>
@@ -416,28 +483,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:6;--accent:linear-gradient(135deg,#262b0e,#0f0f14)" href="https://ikigailife.in/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/ikigailife.jpg" alt="IKIGAI Life website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/ikigailife-desktop.jpg" alt="IKIGAI Life website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>07 / 10</span><span>Kerala, IN</span></div><h3>IKIGAI Life</h3><div class="pcat">// real estate · senior living</div>
           <p>An elegant website for a senior-living township of privately owned villas. It's built around independence, wellbeing and belonging.</p>
           <div class="tags"><span>WordPress</span><span>Elementor</span><span>Lead forms</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:7;--accent:linear-gradient(135deg,#0d2c33,#0f0f14)" href="https://rbsdentalcare.com/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/rbsdentalcare.jpg" alt="RBS Dental Care website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/rbsdentalcare-desktop.jpg" alt="RBS Dental Care website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>08 / 10</span><span>Trivandrum, IN</span></div><h3>RBS Dental Care</h3><div class="pcat">// healthcare · dental clinic</div>
           <p>A clean, trust-building site for a dental clinic, with treatment pages from root canals to implants, an appointment popup, and a contact form that asks the reason for the visit.</p>
           <div class="tags"><span>WordPress</span><span>Elementor</span><span>Local SEO</span><span>Booking</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:8;--accent:linear-gradient(135deg,#33210e,#0f0f14)" href="https://saverimusicacademy.com/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/saverimusic.jpg" alt="Saveri Music Academy website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/saverimusic-desktop.jpg" alt="Saveri Music Academy website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>09 / 10</span><span>Trivandrum, IN</span></div><h3>Saveri Music Academy</h3><div class="pcat">// education · music & dance school</div>
           <p>A warm, heritage-styled site for a music academy with three branches. It covers Carnatic and cinematic music, instruments and dance, taught online and in person.</p>
           <div class="tags"><span>WordPress</span><span>Elementor</span><span>SEO</span></div>
           <div class="pvisit"><span class="arrow">→</span>Visit live site</div></div>
       </a>
       <a class="pcard" style="--i:9;--accent:linear-gradient(135deg,#2e2510,#0f0f14)" href="https://www.fortunexperience.com/" target="_blank" rel="noopener" data-hover>
-        <div class="pshot"><div class="frame"><img src="images/projects/fortune.jpg" alt="Fortune Interiors website" loading="lazy"></div></div>
+        <div class="pshot"><div class="frame"><img src="images/projects/fortune-desktop.jpg" alt="Fortune Interiors website" loading="lazy"></div></div>
         <div class="pinfo"><div class="pnum"><span>10 / 10</span><span>Trivandrum, IN</span></div><h3>Fortune Interiors</h3><div class="pcat">// interior design · residential & commercial</div>
           <p>A premium dark-and-gold site for an interior design firm, showing kitchens, living spaces, offices and restaurants, with 3D visualization and enquiries by phone or WhatsApp.</p>
           <div class="tags"><span>WordPress</span><span>Elementor</span><span>SEO</span><span>Lead gen</span></div>
@@ -452,74 +519,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <div class="sec-top">
       <div>
-        <div class="label">03 — skills & services</div>
-        <h2 class="split">From pixels<br><span class="o">to production.</span></h2>
+        <div class="label">03 — skills</div>
+        <h2 class="split">What I<br><span class="o">bring to the team.</span></h2>
       </div>
-      <p class="reveal">I work as a WordPress theme and plugin developer, taking a site from the first Figma frame to fast, secure and searchable production code.</p>
+      <p class="reveal">The skills and tools I use every day to design, build and grow WordPress websites.</p>
     </div>
-    <div class="bento">
-      <div class="tile t-wide t-tall reveal">
-        <span class="ic">01</span>
-        <div class="morph">
-          <div class="box fig"><div></div><div></div><div></div><div></div></div>
-          <span class="to">→</span>
-          <div class="box wp">
-            <span style="--l:0">&lt;?php get_header(); ?&gt;</span>
-            <span style="--l:1">&lt;section class="hero"&gt;</span>
-            <span style="--l:2">&nbsp;&nbsp;&lt;h1&gt;&lt;?php the_title(); ?&gt;</span>
-            <span style="--l:3">&nbsp;&nbsp;&lt;?php the_field('cta'); ?&gt;</span>
-            <span style="--l:4">&lt;/section&gt;</span>
-            <span style="--l:5">&lt;?php get_footer(); ?&gt;</span>
-          </div>
-        </div>
-        <h3>Custom theme development</h3>
-        <p>Pixel-accurate themes built from Figma, from scratch or as child themes. I work with the template hierarchy, theme.json, custom post types and taxonomies, ACF-powered layouts and reusable template parts, and I use Elementor or Divi when a project needs a page builder.</p>
-      </div>
-      <div class="tile t-wide reveal" style="--d:.1s">
-        <span class="ic">02</span>
-        <div class="checks">
-          <span style="--c:0">hooks & filters</span><span style="--c:1">shortcodes</span><span style="--c:2">admin settings pages</span>
-          <span style="--c:3">REST API endpoints</span><span style="--c:4">AJAX & WP_Query</span><span style="--c:5">nonces & sanitizing</span>
-        </div>
-        <h3 style="margin-top:auto">Custom plugin development</h3>
-        <p>I write plugins that add exactly the feature a site needs, instead of piling on third-party ones, and I build them to WordPress coding and security standards.</p>
-      </div>
-      <div class="tile reveal" style="--d:.15s"><span class="ic">03</span><h3>Gutenberg blocks</h3><p>Custom blocks and block patterns, so editors can build pages without touching code.</p></div>
-      <div class="tile reveal" style="--d:.2s"><span class="ic">04</span><h3>WooCommerce & eCommerce</h3><p>Stores with custom product types, checkout and payment-gateway customization, built with WooCommerce hooks. I also customize Shopify themes and Liquid templates.</p></div>
-      <div class="tile t-wide reveal" style="--d:.1s">
-        <span class="ic">05</span>
-        <div class="checks">
-          <span style="--c:0">site audits</span><span style="--c:1">schema markup</span><span style="--c:2">Core Web Vitals</span>
-          <span style="--c:3">caching & CDN</span><span style="--c:4">image optimization</span><span style="--c:5">tracking setup</span>
-        </div>
-        <h3 style="margin-top:auto">Technical SEO & performance</h3>
-        <p>I run crawl audits with Screaming Frog, monitor sites in Search Console and SE Ranking, set up tracking with Tag Manager, and tune performance until the pages pass Core Web Vitals.</p>
-      </div>
-      <div class="tile t-wide reveal" style="--d:.15s">
-        <span class="ic">06 — core stack</span>
-        <div class="skills-cloud">
-          <span>PHP</span><span>MySQL</span><span>JavaScript</span><span>jQuery</span><span>HTML5</span><span>CSS3 / SCSS</span><span>WordPress REST API</span><span>ACF Pro</span><span>Custom Post Types</span><span>theme.json</span><span>Elementor Pro</span><span>Divi</span><span>WooCommerce</span><span>Shopify Liquid</span>
-        </div>
-        <h3>Languages & frameworks</h3>
-      </div>
-      <div class="tile t-wide reveal" style="--d:.1s">
-        <span class="ic">07 — toolbox</span>
-        <div class="skills-cloud">
-          <span>Git & GitHub</span><span>VS Code</span><span>Figma</span><span>Chrome DevTools</span><span>Screaming Frog</span><span>Google Search Console</span><span>Google Tag Manager</span><span>Google Analytics 4</span><span>SE Ranking</span><span>PageSpeed Insights</span><span>cPanel</span><span>Claude</span><span>ChatGPT</span>
-        </div>
-        <h3>Tools I use every day</h3>
-      </div>
-      <div class="tile t-wide reveal" style="--d:.15s">
-        <span class="ic">08</span>
-        <div class="ai mono"><span>prompt</span><i>→</i><span>draft</span><i>→</i><span>review</span><i>→</i><span class="hl">ship</span></div>
-        <h3>AI-driven development</h3>
-        <p>I use Claude and ChatGPT to speed up code, debugging and content work, and I review every line before it ships.</p>
-      </div>
-      <div class="tile t-wide reveal" style="--d:.2s">
-        <span class="ic">09</span>
-        <h3 style="margin-top:auto">Security, migrations & care</h3>
-        <p>I handle security hardening, site migrations, staging and backups, core and plugin updates, and debugging of plugin and server conflicts.</p>
-      </div>
+    <div class="sk-grid">
+      <div class="sk reveal"><div class="sk-ic">🧩</div><h3>WordPress development</h3><p>Custom themes and plugins built from Figma designs.</p>
+        <div class="mini"><span>Custom Themes</span><span>Custom Plugins</span><span>Gutenberg Blocks</span><span>ACF</span><span>Custom Post Types</span><span>REST API</span><span>Elementor</span></div></div>
+      <div class="sk reveal" style="--d:.1s"><div class="sk-ic">💻</div><h3>Languages</h3><p>The code behind every theme and plugin.</p>
+        <div class="mini"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>jQuery</span><span>HTML5</span><span>CSS3</span></div></div>
+      <div class="sk reveal" style="--d:.15s"><div class="sk-ic">🛒</div><h3>eCommerce</h3><p>Online stores, from product setup to checkout.</p>
+        <div class="mini"><span>WooCommerce</span><span>Payment Gateways</span><span>Shopify</span></div></div>
+      <div class="sk reveal" style="--d:.2s"><div class="sk-ic">🚀</div><h3>SEO & performance</h3><p>Fast sites that rank and track properly.</p>
+        <div class="mini"><span>Technical SEO</span><span>Core Web Vitals</span><span>Schema</span><span>Search Console</span><span>Tag Manager</span><span>Screaming Frog</span><span>SE Ranking</span></div></div>
+      <div class="sk sk-wide reveal" style="--d:.1s"><div class="sk-ic">🛠️</div><h3>Tools & AI</h3><p>What I use every day to build, ship and debug.</p>
+        <div class="mini"><span>Git & GitHub</span><span>VS Code</span><span>Figma</span><span>Chrome DevTools</span><span>Google Analytics 4</span><span>PageSpeed Insights</span><span>Claude</span><span>ChatGPT</span></div></div>
     </div>
   </div>
 </section>
@@ -530,39 +545,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="sec-top">
       <div>
         <div class="label">04 — experience</div>
-        <h2 class="split">Career<br><span class="o">commit history.</span></h2>
+        <h2 class="split">Where I've<br><span class="o">worked.</span></h2>
       </div>
     </div>
-    <div class="term reveal">
-      <div class="ed-bar"><i></i><i></i><i></i><span>~/aswathy — zsh</span></div>
-      <div class="term-body">
-        <div class="prompt">➜ <b>~/aswathy</b> git log --career</div>
-        <div class="commit" style="--d:.1s"><div class="hash">a7f3e21<small>Sep 2026 → now</small></div><div><h3>Web Developer <span class="head">HEAD</span></h3><div class="org">@ Opt Digital Solutions · Trivandrum · Full-time</div>
-          <ul>
+    <div class="timeline">
+      <div class="job reveal" style="--d:0.0s">
+        <div class="job-when">Sep 2026 – Present</div>
+        <div class="job-card"><h3>Web Developer <span class="cur">Current</span></h3><div class="org">Opt Digital Solutions · Trivandrum · Full-time</div><ul>
             <li>Develop custom WordPress themes from scratch, turning Figma designs into pixel-perfect, responsive templates.</li>
             <li>Build custom plugins, Gutenberg blocks and ACF-driven layouts so clients can manage content without code.</li>
             <li>Extend WooCommerce with hooks and filters, including custom checkout fields, product logic and payment integrations.</li>
             <li>Run technical SEO and performance work: schema, Core Web Vitals, Screaming Frog audits, and Search Console and Tag Manager setup.</li>
             <li>Manage code in Git and GitHub, set up staging, and handle deployments, migrations and security hardening.</li>
             <li>Work with designers and the SEO team from wireframe to launch, and support clients after launch.</li>
-          </ul></div></div>
-        <div class="commit" style="--d:.2s"><div class="hash">5c19b04<small>Jul 2025 → Aug 2026</small></div><div><h3>Jr. Web Developer (WordPress)</h3><div class="org">@ EASYNET Digital · Thiruvananthapuram · Full-time</div>
-          <ul>
+          </ul></div>
+      </div>
+      <div class="job reveal" style="--d:0.1s">
+        <div class="job-when">Jul 2025 – Aug 2026</div>
+        <div class="job-card"><h3>Jr. Web Developer (WordPress)</h3><div class="org">EASYNET Digital · Thiruvananthapuram · Full-time</div><ul>
             <li>Built responsive sites with Elementor Pro and custom blocks, using modern UI/UX practices.</li>
             <li>Customized themes and plugins to project requirements while keeping design and functionality consistent.</li>
             <li>Improved Core Web Vitals through caching, image compression and code minification.</li>
             <li>Built SEO-friendly structures with schema, optimized metadata and clean permalinks.</li>
             <li>Built WooCommerce stores, including product setup, payment gateways and checkout customization.</li>
             <li>Integrated third-party APIs, ran migrations and backups, and fixed plugin and server conflicts.</li>
-          </ul></div></div>
-        <div class="commit" style="--d:.3s"><div class="hash">e82d6af<small>Aug 2024 → Jun 2025</small></div><div><h3>Web Developer</h3><div class="org">@ LevelX Micro Systemes (OPC) Pvt. Ltd. · Mavelikkara</div>
-          <ul>
+          </ul></div>
+      </div>
+      <div class="job reveal" style="--d:0.2s">
+        <div class="job-when">Aug 2024 – Jun 2025</div>
+        <div class="job-card"><h3>Web Developer</h3><div class="org">LevelX Micro Systemes (OPC) Pvt. Ltd. · Mavelikkara</div><ul>
             <li>Built and customized WordPress sites with Elementor and WooCommerce, including theme and plugin customization in PHP, HTML and CSS.</li>
             <li>Managed full eCommerce flows, from product listings to cart, checkout and orders.</li>
             <li>Improved speed and SEO using PageSpeed Insights, keyword research and Google Analytics.</li>
             <li>Customized Shopify themes and Liquid templates, and integrated third-party apps.</li>
-          </ul></div></div>
-        <div class="prompt" style="margin-top:20px">➜ <b>~/aswathy</b> <span class="caret"></span></div>
+          </ul></div>
       </div>
     </div>
     <div class="edu">
