@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0b0b10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0b10; --bg2:#121219; --card:#17171f; --line:#26262f;
@@ -60,7 +60,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:10px 1
   background:conic-gradient(from 0deg,var(--indigo),var(--coral),var(--amber),var(--indigo));filter:blur(110px);opacity:.38;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
 .bigname{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;z-index:0;
-  font-family:var(--display);font-weight:800;font-size:clamp(80px,15.5vw,260px);line-height:.85;letter-spacing:-.05em;white-space:nowrap;
+  font-family:'Anton',var(--display);font-weight:400;font-size:clamp(80px,22vw,340px);line-height:.9;letter-spacing:.01em;white-space:nowrap;
   color:#f2eee6}
 .bigname span{display:inline-block;background:linear-gradient(180deg,#f2eee6 35%,rgba(242,238,230,.15));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(110%);opacity:0;animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{transform:none;opacity:1}}
@@ -253,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .nav-links.open{display:flex}
   .menu{display:block}.nav-cta{display:none}
   .hero{flex-direction:column;justify-content:flex-start;padding-top:100px;height:auto;max-height:none;min-height:0}
-  .bigname{top:118px;transform:translateX(-50%);font-size:21vw}
+  .bigname{top:104px;transform:translateX(-50%)}
   .hero-side{position:relative;left:auto!important;right:auto!important;bottom:auto;text-align:left!important;max-width:none;padding:0 28px;z-index:4}
   .hero-side.left{order:2;margin-top:-90px}
   .hero-side.right{order:3;padding-bottom:90px;margin-top:14px}
@@ -532,6 +532,14 @@ document.querySelectorAll('#navlinks a').forEach(a => a.onclick = () => document
 // big name letters
 const bn = document.getElementById('bigname');
 bn.innerHTML = [...bn.textContent].map((c,i)=>`<span style="animation-delay:${.1+i*.07}s">${c}</span>`).join('');
+// size the giant name to fill ~94% of the width, whatever font loads
+function fitName(){
+  bn.style.fontSize = '100px';
+  const w = bn.getBoundingClientRect().width;
+  const target = Math.min(innerWidth * .94, 1400);
+  bn.style.fontSize = Math.min(100 * target / w, innerHeight * .36) + 'px';
+}
+fitName(); document.fonts && document.fonts.ready.then(fitName); addEventListener('resize', fitName);
 
 // split headings into words
 document.querySelectorAll('.split').forEach(h => {
