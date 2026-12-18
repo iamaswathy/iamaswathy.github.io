@@ -365,6 +365,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   -webkit-text-stroke:1.5px rgba(242,238,230,.07);color:transparent}
 .hello-track span{padding-right:.3em}
 
+
+/* resume buttons */
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-resume{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--text);transition:.25s}
+.nav-resume:hover{background:rgba(255,255,255,.08);border-color:var(--amber);color:var(--amber)}
+.links-row a.resume-link{background:var(--amber);color:#16120a;border-color:var(--amber);font-weight:700}
+.links-row a.resume-link:hover{background:transparent;color:var(--amber)}
+@media (max-width:820px){.nav-right{margin-left:auto;margin-right:6px}.nav-resume{padding:7px 13px;font-size:13px}}
+
 /* responsive */
 @media (max-width:1050px){
   .hero-side{max-width:250px}
@@ -422,7 +431,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <li><a href="#services">Services</a></li>
       <li><a href="#experience">Experience</a></li>
     </ul>
-    <a href="#contact" class="nav-cta">Hire me <span>↗</span></a>
+    <div class="nav-right"><a href="Aswathy_M_WordPress_Developer.pdf" download class="nav-resume" data-hover>Resume <span>↓</span></a><a href="#contact" class="nav-cta">Hire me <span>↗</span></a></div>
     <button class="menu" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
   </nav>
 </header>
@@ -450,7 +459,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="role">&gt; I build <span class="typed" id="typed"></span><span class="caret"></span></div>
     <div class="hero-btns">
       <a href="#work" class="btn solid" data-hover>See my work ↓</a>
-      <a href="#contact" class="btn line" data-hover>Contact</a>
+      <a href="Aswathy_M_WordPress_Developer.pdf" download class="btn line" data-hover>Download resume ↓</a>
     </div>
   </div>
   <div class="scroll-hint">SCROLL</div>
@@ -676,6 +685,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <p class="reveal">I'm open to full-time WordPress developer roles in Kochi, Trivandrum or remote, and to freelance theme and plugin projects. Call, WhatsApp or email me.</p>
     <a href="mailto:aswathy182002@gmail.com" class="magnet" id="magnet" data-hover>Say hello ↗</a>
     <div class="links-row reveal">
+      <a href="Aswathy_M_WordPress_Developer.pdf" download class="resume-link" data-hover>⬇ Download resume (PDF)</a>
       <button id="copy" data-hover>✉ aswathy182002@gmail.com</button>
       <a href="tel:+918590928131" data-hover>☎ +91 85909 28131</a>
       <a href="https://wa.me/918590928131" target="_blank" rel="noopener" data-hover>WhatsApp ↗</a>
